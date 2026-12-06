@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SALON_IMAGES } from "../data/business";
+---
+
+<section class="section section-plum" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow eyebrow-gold">Location &amp; Hours</span>
+        <h2 class="section-title section-title-light">
+          Visit Us at <em>Lamplighter Mall</em>
+        </h2>
+
+        <div class="visit-details">
+          <div class="visit-block">
+            <h3>Salon Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.plaza}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note">Plus Code: {BUSINESS.plusCode}</p>
+          </div>
+
+          <div class="visit-block">
+            <h3>Appointments &amp; Phone</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-sub-note">
+              Appointments required / recommended. Credit &amp; debit cards accepted.
+            </p>
+          </div>
+        </div>
+
+        <div class="directions-card">
+          <h3>Lamplighter Mall Arrival &amp; Parking</h3>
+          <p>
+            Located directly on Williamson Rd NW in Roanoke inside Lamplighter Mall Shopping Center
+            (Unit #7). Pull into the main front lot—free parking and a wheelchair-accessible space
+            and level walkway sit right outside the Diva’s House of Hair storefront door.
+          </p>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3>Hours of Operation</h3>
+            <span class="status-pill status-pill-sm js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Tue–Sat Open</span>
+            </span>
+          </div>
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div
+                  class={`hours-row ${row.closed ? "is-closed-day" : ""}`}
+                  data-day={row.dayIndex}
+                >
+                  <dt>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <button type="button" class="btn btn-gold js-open-booking">Request Appointment</button>
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-light"
+          >
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Diva's House of Hair location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-footer-card">
+          <Image
+            src={SALON_IMAGES.lamplighterExterior}
+            alt="Diva's House of Hair storefront at Lamplighter Mall Unit 7 with front parking"
+            widths={[160, 300]}
+            sizes="78px"
+            format="webp"
+            quality={84}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong>Look for Suite #7 at Lamplighter Mall</strong>
+            <p>
+              Brick-and-stone storefront directly facing the central parking lot on Williamson Rd
+              with step-free accessible entrance right at the door.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-monogram brand-monogram-lg" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+          <path
+            d="M11 7h7.5c6.5 0 11 4.4 11 11s-4.5 11-11 11H11V7zm4.5 4v14h3c4.1 0 6.5-2.6 6.5-7s-2.4-7-6.5-7h-3z"
+            fill="#FAF6F2"
+          />
+          <circle cx="18" cy="3.5" r="1.8" fill="#E8C780" />
+        </svg>
+      </span>
+      <div>
+        <p class="footer-title">{BUSINESS.name}</p>
+        <p class="footer-tagline">
+          {BUSINESS.plaza} · {BUSINESS.fullAddress}
+        </p>
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#specialties">Specialties</a>
+      <a href="#services">Services</a>
+      <a href="#stylists">Our Stylists</a>
+      <a href="#gallery">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+
+    <div class="footer-meta">
+      <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+      <span aria-hidden="true">·</span>
+      <span>&copy; <span id="copyright-year">2026</span> {BUSINESS.name}</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" aria-label="Quick Salon Actions">
+  <a href={BUSINESS.phoneHref} class="sticky-action">Call</a>
+  <a
+    href={BUSINESS.directionsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="sticky-action"
+  >
+    Directions
+  </a>
+  <button type="button" class="sticky-action sticky-book js-open-booking">Book Now</button>
+</div>

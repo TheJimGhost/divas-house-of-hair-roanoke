@@ -1,0 +1,87 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Diva's House of Hair — Multicultural Beauty & Hair Salon | Lamplighter Mall, Roanoke VA",
+  description = "Diva's House of Hair at 5524 Williamson Rd #7 (Lamplighter Mall), Roanoke, VA 24012. Rated 4.7★ across 83 Google reviews for multicultural styling, silk presses, custom color, precision cuts, braids & healthy-hair treatments with Master Stylist Cleveland & Owner Yoedie Swain.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://divashouseofhairroanoke.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#1d1322" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-VA" />
+    <meta name="geo.placename" content="Roanoke, Virginia" />
+    <meta name="geo.position" content={`${BUSINESS.lat};${BUSINESS.lng}`} />
+    <meta name="ICBM" content={`${BUSINESS.lat}, ${BUSINESS.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Inside Diva's House of Hair at Lamplighter Mall in Roanoke, VA showcasing custom molded tapered styling and salon stations"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D1322'/%3E%3Crect x='5' y='5' width='54' height='54' rx='12' fill='none' stroke='%23D4A853' stroke-width='2'/%3E%3Cpath d='M22 18h10c9 0 15 6 15 14s-6 14-15 14H22V18zm6 5.5v17h4c5.5 0 9-3.4 9-8.5s-3.5-8.5-9-8.5h-4z' fill='%23FAF6F2'/%3E%3Ccircle cx='32' cy='11.5' r='2.2' fill='%23D4A853'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness / HairSalon JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>

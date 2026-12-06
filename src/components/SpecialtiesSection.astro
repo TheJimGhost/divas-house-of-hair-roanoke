@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { SPECIALTIES } from "../data/business";
+---
+
+<section class="section section-cream" id="specialties">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Signature Craft</span>
+      <h2 class="section-title">
+        Tailored Beauty for <em>Every Texture &amp; Generation</em>
+      </h2>
+      <p class="section-intro">
+        Healthy hair is the foundation of every unforgettable style. Whether you are visiting for a
+        glass-smooth silk press, architectural finger waves, rich custom color, or natural curl
+        definition, every appointment begins with honest guidance built around your hair’s long-term
+        vitality.
+      </p>
+    </div>
+
+    <div class="specialties-grid">
+      {
+        SPECIALTIES.map((item) => (
+          <article class="specialty-card reveal">
+            <div class="specialty-media">
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[360, 560]}
+                sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 25vw"
+                format="webp"
+                quality={84}
+                loading="lazy"
+                style={item.focal ? `object-position: ${item.focal};` : undefined}
+              />
+              <span class="specialty-index">{item.index}</span>
+            </div>
+            <div class="specialty-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

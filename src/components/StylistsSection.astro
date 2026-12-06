@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import { AMENITIES, SALON_IMAGES } from "../data/business";
+---
+
+<section class="section section-plum" id="stylists">
+  <div class="container">
+    <div class="stylists-layout">
+      <div class="stylists-media-stack reveal">
+        <figure class="media-card media-card-primary">
+          <Image
+            src={SALON_IMAGES.houseOfDelegatesFeature}
+            alt="Framed newspaper article titled Local entrepreneur receives accolades from Va House of Delegates honoring Yodie Cleveland Swain"
+            widths={[520, 860]}
+            sizes="(max-width: 1080px) 100vw, 520px"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption>
+            Virginia General Assembly House Joint Resolution #463 recognizing Owner Yodie Cleveland
+            Swain’s 20+ years of entrepreneurship &amp; community service.
+          </figcaption>
+        </figure>
+
+        <figure class="media-card media-card-secondary">
+          <Image
+            src={SALON_IMAGES.definedCurls}
+            alt="Smiling client with defined shoulder-length curls inside Diva's House of Hair with hooded dryers in the background"
+            widths={[360, 520]}
+            sizes="(max-width: 1080px) 50vw, 260px"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption>Warm, spotless styling stations &amp; classic hooded dryers.</figcaption>
+        </figure>
+
+        <figure class="media-card media-card-secondary">
+          <Image
+            src={SALON_IMAGES.cornrowBraids}
+            alt="Client inside Diva's House of Hair with long neat feed-in cornrow braids"
+            widths={[360, 520]}
+            sizes="(max-width: 1080px) 50vw, 260px"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption>Multicultural artistry filled with love, laughter &amp; care.</figcaption>
+        </figure>
+      </div>
+
+      <div class="stylists-content reveal">
+        <span class="eyebrow eyebrow-gold">The Heart of Diva’s</span>
+        <h2 class="section-title section-title-light">
+          Meet Master Stylist <em>Cleveland</em> &amp; Owner <em>Yoedie</em>
+        </h2>
+        <p class="section-intro section-intro-light">
+          Step into Suite #7 at Lamplighter Mall and you’re immediately welcomed into a salon filled
+          with warmth, laughter, and genuine expertise. Roanoke native{" "}
+          <strong>Yodie “Yoedie” Cleveland Swain</strong>—lovingly known across generations of
+          clients as both <strong>Cleveland</strong> and <strong>Owner Yoedie</strong>—has operated
+          Diva’s House of Hair for over two decades, serving mothers, daughters, and granddaughters
+          spanning four generations.
+        </p>
+
+        <div class="accolade-card">
+          <span class="accolade-kicker">Virginia House of Delegates Recognition</span>
+          <strong>House Joint Resolution #463 · Honored Community Leader</strong>
+          <p>
+            Trained at Potomac Hair Academy and Virginia Hair Academy, Cleveland Swain was formally
+            honored by the Virginia General Assembly for more than 20 years of local business
+            excellence and volunteering styling services with Goodwill Industries to help women
+            step confidently back into the workforce.
+          </p>
+        </div>
+
+        <div class="stylist-highlights">
+          <div class="stylist-pill-card">
+            <h3>Master Stylist Cleveland</h3>
+            <p>
+              Praised in 20–25+ year client reviews for multicultural styling, honest hair-health
+              guidance, custom color, and personalized at-home care routines.
+            </p>
+          </div>
+          <div class="stylist-pill-card">
+            <h3>Owner Yoedie Swain</h3>
+            <p>
+              Proprietor and creative visionary behind Diva’s House of Hair—committed to an
+              immaculate, accessible, and nurturing chair experience for every guest.
+            </p>
+          </div>
+        </div>
+
+        <ul class="amenities-grid">
+          {
+            AMENITIES.map((item) => (
+              <li>
+                <span class="amenity-check" aria-hidden="true">&#10003;</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <button
+          type="button"
+          class="btn btn-gold js-open-booking"
+          data-stylist="Cleveland / Owner Yoedie Swain"
+        >
+          Schedule with Cleveland / Owner Yoedie
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

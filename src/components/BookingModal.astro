@@ -1,0 +1,123 @@
+---
+import { BUSINESS, SERVICES } from "../data/business";
+---
+
+<div
+  class="modal"
+  id="booking-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-modal-title"
+  aria-hidden="true"
+>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+      &times;
+    </button>
+
+    <div id="booking-form-view">
+      <span class="eyebrow eyebrow-gold">Diva’s House of Hair · Lamplighter Mall</span>
+      <h2 class="modal-title" id="booking-modal-title">Request Your Appointment</h2>
+      <p class="modal-sub">
+        Select your service and preferred day (Tue–Sat). We’ll prepare an instant text message or
+        direct call to the salon at {BUSINESS.phoneDisplay}.
+      </p>
+
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="form-row">
+          <label for="bk-service">Service</label>
+          <select id="bk-service" name="service" required>
+            {
+              SERVICES.map((srv) => (
+                <option value={srv.optionValue}>{srv.name}</option>
+              ))
+            }
+            <option value="Personal Hair Consultation">Personal Hair Consultation</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="bk-stylist">Stylist Preference</label>
+          <select id="bk-stylist" name="stylist">
+            <option value="Cleveland / Owner Yoedie Swain">
+              Cleveland / Owner Yoedie Swain (Master Stylist)
+            </option>
+            <option value="First Available Stylist">First Available Stylist</option>
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="bk-day">Preferred Day</label>
+            <select id="bk-day" name="day">
+              <option value="Tuesday (9 AM – 7 PM)">Tuesday (9 AM – 7 PM)</option>
+              <option value="Wednesday (9 AM – 7 PM)">Wednesday (9 AM – 7 PM)</option>
+              <option value="Thursday (9 AM – 7 PM)">Thursday (9 AM – 7 PM)</option>
+              <option value="Friday (8 AM – 7 PM)">Friday (8 AM – 7 PM)</option>
+              <option value="Saturday (7 AM – 7 PM)">Saturday (7 AM – 7 PM)</option>
+              <option value="Next Available Opening">Next Available Opening</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="bk-time">Time Window</label>
+            <select id="bk-time" name="time">
+              <option value="Early Morning (7 AM – 10 AM)">Early Morning (7–10 AM)</option>
+              <option value="Mid-Morning (10 AM – 12 PM)">Mid-Morning (10 AM–12 PM)</option>
+              <option value="Afternoon (12 PM – 4 PM)">Afternoon (12–4 PM)</option>
+              <option value="Late Afternoon / Evening (4 PM – 7 PM)">Late Afternoon (4–7 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="bk-name">Your Name</label>
+          <input
+            type="text"
+            id="bk-name"
+            name="name"
+            placeholder="e.g., Denise Carter"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="bk-notes">Hair Texture or Style Notes (Optional)</label>
+          <input
+            type="text"
+            id="bk-notes"
+            name="notes"
+            placeholder="e.g., Natural 4C silk press, color touch-up, or tapered cut"
+          />
+        </div>
+
+        <p class="form-error" id="booking-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-gold btn-full">Prepare Appointment Request</button>
+      </form>
+    </div>
+
+    <div id="booking-confirm-view" class="booking-confirm" hidden>
+      <div class="confirm-badge" aria-hidden="true">&#10003;</div>
+      <h2 class="modal-title">Appointment Request Ready</h2>
+      <p class="modal-sub">
+        Send your pre-filled text directly to Diva’s House of Hair, or call {BUSINESS.phoneDisplay}{" "}
+        to confirm your chair right now.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a id="sms-launch-btn" href={`sms:${BUSINESS.phoneE164}`} class="btn btn-gold btn-full">
+          Text Request to {BUSINESS.phoneDisplay}
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full">
+          Call {BUSINESS.phoneDisplay} Directly
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="booking-reset-btn">
+          Edit Request Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

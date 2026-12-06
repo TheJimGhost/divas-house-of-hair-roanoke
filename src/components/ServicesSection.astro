@@ -1,0 +1,81 @@
+---
+import { BUSINESS, SERVICES } from "../data/business";
+---
+
+<section class="section section-ivory" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Salon Service Menu</span>
+      <h2 class="section-title">
+        Silk Presses, Color, Cuts &amp; <em>Healthy-Hair Treatments</em>
+      </h2>
+      <p class="section-intro">
+        Every head of hair is unique. Because Diva’s House of Hair customizes formulas, thermal
+        prep, and shaping to your texture and goals, exact pricing is confirmed during your
+        consultation or phone call.
+      </p>
+    </div>
+
+    <div class="filter-tabs reveal" role="tablist" aria-label="Service Categories">
+      <button type="button" class="filter-tab is-active" data-service-filter="all" role="tab" aria-selected="true">
+        All Services
+      </button>
+      <button type="button" class="filter-tab" data-service-filter="styling" role="tab" aria-selected="false">
+        Silk Press &amp; Styling
+      </button>
+      <button type="button" class="filter-tab" data-service-filter="color" role="tab" aria-selected="false">
+        Color &amp; Highlights
+      </button>
+      <button type="button" class="filter-tab" data-service-filter="cuts" role="tab" aria-selected="false">
+        Cuts &amp; Waves
+      </button>
+      <button type="button" class="filter-tab" data-service-filter="braids" role="tab" aria-selected="false">
+        Braids &amp; Curls
+      </button>
+      <button type="button" class="filter-tab" data-service-filter="treatments" role="tab" aria-selected="false">
+        Treatments
+      </button>
+    </div>
+
+    <div class="services-grid" id="services-grid">
+      {
+        SERVICES.map((srv) => (
+          <article class="service-card reveal" data-category={srv.categories}>
+            <div class="service-card-top">
+              <span class={`service-tag ${srv.tagHighlight ? "service-tag-highlight" : ""}`}>
+                {srv.tag}
+              </span>
+              <span class="service-duration">{srv.duration}</span>
+            </div>
+            <h3>{srv.name}</h3>
+            <p>{srv.desc}</p>
+            <div class="service-card-foot">
+              <span class="service-note">{srv.note}</span>
+              <button
+                type="button"
+                class="service-action js-open-booking"
+                data-service={srv.optionValue}
+              >
+                Request Service &rarr;
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="consultation-banner reveal">
+      <div>
+        <h3>Appointments Recommended — Early Friday (8 AM) &amp; Saturday (7 AM) Chairs</h3>
+        <p>
+          Not sure which style or color suits your hair best? Leave Cleveland in the driver’s seat
+          with a personalized consultation, or text/call {BUSINESS.phoneDisplay} for availability.
+        </p>
+      </div>
+      <div class="consultation-actions">
+        <button type="button" class="btn btn-gold js-open-booking">Request by Text</button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light">Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</section>

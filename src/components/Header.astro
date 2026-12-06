@@ -1,0 +1,88 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label={`${BUSINESS.name} home`}>
+      <span class="brand-monogram" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+          <path
+            d="M11 7h7.5c6.5 0 11 4.4 11 11s-4.5 11-11 11H11V7zm4.5 4v14h3c4.1 0 6.5-2.6 6.5-7s-2.4-7-6.5-7h-3z"
+            fill="#FAF6F2"
+          />
+          <circle cx="18" cy="3.5" r="1.8" fill="#E8C780" />
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub">Lamplighter Mall · Roanoke</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#specialties">Specialties</a>
+      <a href="#services">Services</a>
+      <a href="#stylists">Our Stylists</a>
+      <a href="#gallery">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BUSINESS.phoneHref} class="header-phone" aria-label={`Call ${BUSINESS.phoneDisplay}`}>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{BUSINESS.phoneDisplay}</span>
+      </a>
+
+      <button type="button" class="btn btn-gold btn-sm js-open-booking">Book Appointment</button>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-backdrop" data-close-drawer></div>
+  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Salon Navigation">
+    <div class="mobile-drawer-top">
+      <span class="brand-name">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="#specialties" data-close-drawer>Specialties</a>
+      <a href="#services" data-close-drawer>Services</a>
+      <a href="#stylists" data-close-drawer>Our Stylists</a>
+      <a href="#gallery" data-close-drawer>Portfolio</a>
+      <a href="#reviews" data-close-drawer>Reviews</a>
+      <a href="#visit" data-close-drawer>Visit Us</a>
+    </nav>
+
+    <div class="mobile-drawer-footer">
+      <p class="mobile-address">
+        {BUSINESS.plaza}<br />
+        {BUSINESS.fullAddress}
+      </p>
+      <button type="button" class="btn btn-gold btn-full js-open-booking">Request Appointment</button>
+      <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full">Call {BUSINESS.phoneDisplay}</a>
+    </div>
+  </div>
+</div>

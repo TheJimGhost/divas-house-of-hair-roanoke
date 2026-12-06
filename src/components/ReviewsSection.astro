@@ -1,0 +1,75 @@
+---
+import { BUSINESS, REVIEWS } from "../data/business";
+
+const featuredReview = REVIEWS.find((r) => r.featured) ?? REVIEWS[0];
+const gridReviews = REVIEWS.filter((r) => r !== featuredReview);
+---
+
+<section class="section section-cream" id="reviews">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow">Verified Google Reviews</span>
+        <h2 class="section-title">
+          Trusted by Roanoke Families for <em>25+ Years</em>
+        </h2>
+      </div>
+      <div class="reviews-score-pill">
+        <span class="score-number">{BUSINESS.rating}</span>
+        <div>
+          <span class="score-stars" aria-label={`${BUSINESS.rating} out of 5 stars`}>
+            &#9733;&#9733;&#9733;&#9733;&#9733;
+          </span>
+          <span class="score-meta">
+            {BUSINESS.reviewCount} Google Reviews · {BUSINESS.fiveStarCount} Five-Star
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <article class="featured-review-card reveal">
+      <div class="featured-review-top">
+        <span class="review-stars review-stars-light" aria-label="5 out of 5 stars">
+          &#9733;&#9733;&#9733;&#9733;&#9733;
+        </span>
+        <span class="review-tag review-tag-light">Featured Verified Google Review</span>
+      </div>
+      <blockquote>{featuredReview.quote}</blockquote>
+      <div class="featured-review-author">
+        <strong>{featuredReview.author}</strong>
+        <span>{featuredReview.meta}</span>
+      </div>
+    </article>
+
+    <div class="reviews-grid">
+      {
+        gridReviews.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-card-top">
+              <span class="review-stars" aria-label="5 out of 5 stars">
+                &#9733;&#9733;&#9733;&#9733;&#9733;
+              </span>
+              <span class="review-tag">Google Review</span>
+            </div>
+            <blockquote>{review.quote}</blockquote>
+            <div class="review-author">
+              <strong>{review.author}</strong>
+              <span>{review.meta}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-cta-row reveal">
+      <a
+        href={BUSINESS.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-dark"
+      >
+        Read All {BUSINESS.reviewCount} Reviews on Google Maps &rarr;
+      </a>
+    </div>
+  </div>
+</section>

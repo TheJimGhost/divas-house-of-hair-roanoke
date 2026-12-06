@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SALON_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <Image
+      src={SALON_IMAGES.taperedBlondeCurls}
+      alt=""
+      widths={[960, 1440, 1600]}
+      sizes="100vw"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Tue–Sat · Lamplighter Mall</span>
+        </span>
+        <span class="hero-location-tag">Lamplighter Mall · 5524 Williamson Rd #7</span>
+      </div>
+
+      <p class="hero-editorial-eyebrow">Roanoke’s Multicultural Hair Sanctuary</p>
+
+      <h1 class="hero-title">
+        Editorial Hair Artistry.<br />
+        <em>Generations of Crown Care.</em>
+      </h1>
+
+      <p class="hero-lead">
+        For more than two decades at Lamplighter Mall, Master Stylist Cleveland &amp; Owner Yoedie
+        Swain have crafted luminous silk presses, sculpted cuts, vibrant custom color, braids, and
+        restorative treatments for every ethnicity and hair texture across four generations of
+        Roanoke families.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-gold btn-lg js-open-booking">
+          Request an Appointment
+        </button>
+        <a href="#services" class="btn btn-outline-light btn-lg">Explore Services</a>
+        <a href={BUSINESS.phoneHref} class="btn btn-ghost-light btn-lg">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-proof-card" aria-label="Salon Highlights">
+      <div class="hero-portrait-frame">
+        <Image
+          src={SALON_IMAGES.fingerWaves}
+          alt="Sculpted short black finger waves and tapered cut styled at Diva's House of Hair"
+          widths={[420, 720]}
+          sizes="(max-width: 1080px) 100vw, 440px"
+          format="webp"
+          quality={85}
+          loading="eager"
+        />
+        <span class="hero-portrait-badge">Signature Chair Work</span>
+      </div>
+
+      <div class="proof-rating">
+        <span class="proof-stars" aria-label={`${BUSINESS.rating} out of 5 stars`}>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <div class="proof-score-row">
+          <strong>{BUSINESS.rating}</strong>
+          <span>{BUSINESS.reviewCount} Google Reviews ({BUSINESS.fiveStarCount} Five-Star)</span>
+        </div>
+      </div>
+
+      <ul class="proof-list">
+        <li>
+          <span class="proof-key">Hours</span>
+          <span class="proof-val">Tue–Thu 9–7 · Fri 8–7 · Sat 7–7</span>
+        </li>
+        <li>
+          <span class="proof-key">Master Stylist</span>
+          <span class="proof-val">Cleveland · Owner Yoedie Swain</span>
+        </li>
+        <li>
+          <span class="proof-key">Booking</span>
+          <span class="proof-val">Appointments Recommended · Cards Accepted</span>
+        </li>
+      </ul>
+
+      <a
+        href={BUSINESS.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proof-directions-link"
+      >
+        <span>Directions to Lamplighter Mall Unit #7</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+  </div>
+
+  <div class="hero-marquee-strip">
+    <div class="container hero-strip-inner">
+      <span>Multicultural Styling</span>
+      <span class="diamond-dot" aria-hidden="true">&#9670;</span>
+      <span>Silk Presses &amp; Bobs</span>
+      <span class="diamond-dot" aria-hidden="true">&#9670;</span>
+      <span>Custom Color &amp; Highlights</span>
+      <span class="diamond-dot" aria-hidden="true">&#9670;</span>
+      <span>Sculpted Cuts &amp; Finger Waves</span>
+      <span class="diamond-dot" aria-hidden="true">&#9670;</span>
+      <span>Braids &amp; Healthy-Hair Care</span>
+    </div>
+  </div>
+</section>
